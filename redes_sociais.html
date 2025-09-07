@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes Sociais - Meus Atalhos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Estilos base (copiados das outras páginas de atalho para consistência) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #2c3e50; /* Fundo azul escuro */
+            font-family: 'Poppins', sans-serif;
+            color: #ecf0f1; /* Texto claro */
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .main-container {
+            flex-grow: 1;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header e Botão de Voltar - Consistente */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 10px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #f39c12; /* Laranja vibrante para o título */
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #34495e; /* Fundo do botão de voltar */
+            color: #ecf0f1;
+            font-size: 1.2em;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .back-button:hover {
+            background-color: #4a688b;
+            transform: translateY(-2px);
+        }
+
+        /* Grid de Atalhos */
+        .shortcut-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .shortcut-card {
+            background-color: #34495e; /* Fundo mais escuro para os cartões */
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #ecf0f1;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.8s ease-out forwards;
+        }
+
+        /* Atrasos para os cartões */
+        .shortcut-card:nth-child(1) { animation-delay: 0.2s; }
+        .shortcut-card:nth-child(2) { animation-delay: 0.3s; }
+        .shortcut-card:nth-child(3) { animation-delay: 0.4s; }
+        .shortcut-card:nth-child(4) { animation-delay: 0.5s; }
+        .shortcut-card:nth-child(5) { animation-delay: 0.6s; }
+        .shortcut-card:nth-child(6) { animation-delay: 0.7s; }
+        .shortcut-card:nth-child(7) { animation-delay: 0.8s; }
+
+
+        @keyframes fadeInSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shortcut-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            background-color: #4a688b; /* Levemente mais claro no hover */
+        }
+
+        .shortcut-icon {
+            font-size: 2.5em;
+            color: #f39c12; /* Cor de destaque para os ícones */
+            margin-bottom: 10px;
+        }
+
+        .shortcut-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            word-break: break-word; /* Quebra palavras longas */
+        }
+        .shortcut-description {
+            font-size: 0.8em;
+            color: #bdc3c7;
+            margin-top: 5px;
+        }
+
+        /* Rodapé - Consistente */
+        .footer {
+            position: relative;
+            width: 100%;
+            height: auto;
+            min-height: 50px;
+            padding: 15px 0;
+            font-size: clamp(0.7em, 2vw, 0.8em);
+            color: #95a5a6;
+            background-color: #2c3e50; /* Mesmo fundo que o body */
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 15px;
+            margin-top: auto;
+        }
+
+        /* Media Queries */
+        @media (min-width: 768px) {
+            .main-container { padding: 40px; max-width: 900px; }
+            .header-section { margin-bottom: 40px; }
+            .section-title { font-size: 2em; }
+            .back-button { width: 50px; height: 50px; font-size: 1.5em; }
+            .shortcut-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 25px;
+            }
+            .shortcut-card { padding: 30px; }
+            .shortcut-icon { font-size: 3.5em; margin-bottom: 15px; }
+            .shortcut-title { font-size: 1.3em; }
+            .shortcut-description { font-size: 0.9em; }
+            .footer { padding: 20px 0; font-size: 0.9em; }
+        }
+
+        @media (max-width: 480px) {
+            .section-title { font-size: 1.4em; }
+            .back-button { width: 35px; height: 35px; font-size: 1em; }
+            .shortcut-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 10px;
+            }
+            .shortcut-card { padding: 15px; }
+            .shortcut-icon { font-size: 2em; margin-bottom: 8px; }
+            .shortcut-title { font-size: 0.9em; }
+            .shortcut-description { font-size: 0.7em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header class="header-section">
+            <h1 class="section-title">Redes Sociais</h1>
+            <a href="index.html" class="back-button">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </header>
+
+        <div class="shortcut-grid">
+            <a href="https://www.facebook.com/" target="_blank" class="shortcut-card">
+                <i class="fab fa-facebook-f shortcut-icon"></i>
+                <span class="shortcut-title">Facebook</span>
+                <span class="shortcut-description">Conecte-se com amigos</span>
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank" class="shortcut-card">
+                <i class="fab fa-instagram shortcut-icon"></i>
+                <span class="shortcut-title">Instagram</span>
+                <span class="shortcut-description">Fotos e vídeos</span>
+            </a>
+
+            <a href="https://twitter.com/" target="_blank" class="shortcut-card">
+                <i class="fab fa-twitter shortcut-icon"></i>
+                <span class="shortcut-title">X (Twitter)</span>
+                <span class="shortcut-description">Notícias e conversas</span>
+            </a>
+            
+            <a href="https://www.linkedin.com/" target="_blank" class="shortcut-card">
+                <i class="fab fa-linkedin-in shortcut-icon"></i>
+                <span class="shortcut-title">LinkedIn</span>
+                <span class="shortcut-description">Rede profissional</span>
+            </a>
+
+            <a href="https://www.tiktok.com/" target="_blank" class="shortcut-card">
+                <i class="fab fa-tiktok shortcut-icon"></i>
+                <span class="shortcut-title">TikTok</span>
+                <span class="shortcut-description">Vídeos curtos</span>
+            </a>
+
+            <a href="https://www.youtube.com/" target="_blank" class="shortcut-card">
+                <i class="fab fa-youtube shortcut-icon"></i>
+                <span class="shortcut-title">YouTube</span>
+                <span class="shortcut-description">Compartilhe e assista vídeos</span>
+            </a>
+
+            <a href="https://web.whatsapp.com/" target="_blank" class="shortcut-card">
+                <i class="fab fa-whatsapp shortcut-icon"></i>
+                <span class="shortcut-title">WhatsApp Web</span>
+                <span class="shortcut-description">Mensagens no PC</span>
+            </a>
+            </div>
+
+    </div>
+
+    <footer class="footer">
+        Desenvolvido por **Edicarlos Silva**
+    </footer>
+</body>
+</html>
